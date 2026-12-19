@@ -54,17 +54,33 @@
     .empty { text-align:center; padding:40px 10px; color:var(--muted); }
     .detail { display:none; background:#fff; border-radius:14px; padding:18px; border:1px solid var(--line); }
     .detail.show { display:block; }
-    .detail h2 { margin:10px 0 6px; }
+    .detail-heading { border-bottom:2px solid var(--brand); padding-bottom:12px; margin-bottom:18px; }
+    .detail-heading h2 { margin:10px 0 6px; font-size:1.3rem; }
+    .detail-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:var(--muted); font-size:.86rem; margin-top:10px; }
     .detail-body { line-height:1.65; }
     .detail-section { margin:18px 0 22px; }
     .detail-section h3 { font-size:1.05rem; margin:0 0 10px; color:#243e6b; }
-    .detail-section ul { margin:8px 0; padding-left:22px; }
     .detail-section p { margin:8px 0; }
-    .step-grid { display:grid; grid-template-columns:1fr; gap:12px; margin:12px 0; }
-    .step-card { overflow:hidden; margin:0; border:1px solid #d8dee9; border-radius:12px; background:#fff; box-shadow:0 2px 8px #17203312; }
-    .step-card img { display:block; width:100%; max-height:620px; object-fit:contain; background:#f4f6fa; cursor:zoom-in; }
-    .step-bar { margin:0; padding:9px 11px; color:#fff; background:#5f1d2d; font-size:.9rem; font-weight:700; }
-    .step-card:nth-child(even) .step-bar { background:#183d6b; }
+    .step-grid { display:grid; grid-template-columns:1fr; gap:26px 28px; margin:16px 0 28px; overflow:visible; }
+    .step-card { position:relative; overflow:visible; margin:0; border:1px solid #d8dee9; border-radius:12px; background:#fff; box-shadow:0 2px 8px #17203312; padding:8px 8px 0; }
+    .step-image-frame { position:relative; overflow:hidden; border-radius:8px; background:#f4f6fa; }
+    .step-card img { display:block; width:100%; max-height:620px; object-fit:contain; cursor:zoom-in; }
+    .step-number { position:absolute; top:7px; right:7px; z-index:1; min-width:27px; padding:3px 6px; border-radius:999px; color:#fff; background:#182840; font-size:.72rem; font-weight:800; text-align:center; }
+    .step-down-arrow { color:#d92d20; font-size:1.7rem; line-height:1; font-weight:900; text-align:center; padding:5px 0 3px; }
+    .step-bar { margin:0 -8px; padding:10px 11px; color:#fff; background:#d92d20; border-radius:0 0 10px 10px; font-size:.9rem; font-weight:800; line-height:1.45; text-align:center; }
+    .step-card::after { content:"→"; position:absolute; z-index:2; top:50%; right:-25px; color:#d92d20; font-size:1.8rem; font-weight:900; line-height:1; }
+    .step-card:last-child::after { display:none; }
+    .bullet-table { margin:14px 0 20px; border:1px solid #d8dee9; border-radius:10px; overflow:hidden; }
+    .bullet-table-title { padding:9px 12px; color:#fff; background:#182840; font-weight:800; }
+    .bullet-table table { width:100%; border-collapse:collapse; table-layout:fixed; }
+    .bullet-table th, .bullet-table td { padding:9px 10px; border-bottom:1px solid #d8dee9; text-align:left; overflow-wrap:anywhere; }
+    .bullet-table th { color:#fff; background:#182840; font-weight:800; }
+    .bullet-table th:first-child, .bullet-table td:first-child { width:58px; text-align:center; }
+    .bullet-table tbody tr:nth-child(odd) { background:#f3f6fb; }
+    .bullet-table tbody tr:nth-child(even) { background:#fff; }
+    .bullet-table tbody tr:last-child td { border-bottom:0; }
+    .detail-safety { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 12px; padding:12px 14px; color:#b42318; background:#fdf2f2; border-left:4px solid #d92d20; border-radius:8px; font-weight:700; }
+    .detail-report { flex:0 0 auto; border:1px solid #d92d20; border-radius:8px; padding:7px 10px; color:#b42318; background:#fff; cursor:pointer; font-weight:700; }
     .lightbox { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:22px; background:#08111de8; }
     .lightbox[hidden] { display:none; }
     .lightbox img { max-width:100%; max-height:88vh; object-fit:contain; border-radius:8px; background:#fff; }
@@ -73,7 +89,10 @@
     .back, .pdf { border:0; border-radius:8px; padding:9px 12px; cursor:pointer; }
     .back { background:#eef1f6; color:var(--ink); }
     .pdf { background:var(--brand); color:#fff; text-decoration:none; display:inline-block; margin-top:14px; }
-    @media (min-width:700px) { header { padding-left:calc((100% - 1068px)/2); padding-right:calc((100% - 1068px)/2); } .alert { max-width:1068px; margin-left:auto; margin-right:auto; } .step-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:639px) { .step-card::after { content:"↓"; top:auto; right:auto; bottom:-28px; left:50%; transform:translateX(-50%); } .detail-safety { align-items:flex-start; flex-direction:column; } }
+    @media (min-width:640px) { .step-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .step-card:nth-child(2n)::after { display:none; } .step-card:last-child::after { display:none; } }
+    @media (min-width:900px) { .step-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .step-card:nth-child(2n)::after { display:block; } .step-card:nth-child(3n)::after, .step-card:last-child::after { display:none; } }
+    @media (min-width:700px) { header { padding-left:calc((100% - 1068px)/2); padding-right:calc((100% - 1068px)/2); } .alert { max-width:1068px; margin-left:auto; margin-right:auto; } }
   </style>
 </head>
 <body>
@@ -122,24 +141,29 @@
       $("filters").innerHTML = ["全部", ...PORTAL_DATA.venues].map(venue => `<button class="filter ${state.venue === venue ? "active" : ""}" data-venue="${esc(venue)}">${esc(venue)}</button>`).join("");
       document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => { leaveDetailForList(); state.venue = button.dataset.venue; render(); }));
     }
-    function renderItems(items) {
+    function renderImageSteps(items) {
+      const steps = items.map((image, index) => {
+        const src = safeAsset(image.src);
+        if (!src) return "";
+        const number = String(index + 1).padStart(2, "0");
+        return `<figure class="step-card"><div class="step-image-frame"><span class="step-number">${number}</span><img class="step-image" src="${src}" alt="${esc(image.alt)}" loading="lazy" data-src="${src}" data-alt="${esc(image.alt)}"></div><div class="step-down-arrow" aria-hidden="true">↓</div><figcaption class="step-bar">${esc(image.alt)}</figcaption></figure>`;
+      }).join("");
+      return `<div class="step-grid">${steps}</div>`;
+    }
+    function renderItems(items, blockTitle) {
       let html = "";
       let index = 0;
       while (index < items.length) {
         const item = items[index];
         if (item.type === "image") {
-          html += '<div class="step-grid">';
-          while (index < items.length && items[index].type === "image") {
-            const image = items[index];
-            const src = safeAsset(image.src);
-            if (src) html += `<figure class="step-card"><img class="step-image" src="${src}" alt="${esc(image.alt)}" loading="lazy" data-src="${src}" data-alt="${esc(image.alt)}"><figcaption class="step-bar">${esc(image.alt)}</figcaption></figure>`;
-            index += 1;
-          }
-          html += '</div>';
+          const images = [];
+          while (index < items.length && items[index].type === "image") images.push(items[index++]);
+          html += renderImageSteps(images);
         } else if (item.type === "bullet") {
-          let list = '<ul>';
-          while (index < items.length && items[index].type === "bullet") { list += `<li>${esc(items[index].text)}</li>`; index += 1; }
-          html += `${list}</ul>`;
+          const bullets = [];
+          while (index < items.length && items[index].type === "bullet") bullets.push(items[index++].text);
+          const title = blockTitle || "操作要点 / 注意事项";
+          html += `<div class="bullet-table"><div class="bullet-table-title">${esc(title)}</div><table><thead><tr><th>序号</th><th>内容</th></tr></thead><tbody>${bullets.map((text, row) => `<tr><td>${row + 1}</td><td>${esc(text)}</td></tr>`).join("")}</tbody></table></div>`;
         } else {
           html += `<p>${esc(item.text)}</p>`;
           index += 1;
@@ -157,7 +181,7 @@
         const items = block.items || [];
         const imageItems = items.filter(item => item.type === "image");
         const textItems = items.filter(item => item.type !== "image");
-        return `<section class="detail-section">${block.title ? `<h3>${esc(block.title)}</h3>` : ""}${renderItems(imageItems)}${renderItems(textItems)}</section>`;
+        return `<section class="detail-section">${block.title ? `<h3>${esc(block.title)}</h3>` : ""}${renderItems(imageItems, block.title)}${renderItems(textItems, block.title)}</section>`;
       }).join("");
     }
     function renderFloorMap() {
@@ -220,6 +244,11 @@
       render();
       if (restoreScroll) requestAnimationFrame(() => window.scrollTo(0, state.listScrollY));
     }
+    function triggerReport() {
+      const url = safeReportUrl(reportConfig.report_url);
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+      else alert("报修页面尚未配置。请先拍照记录现象、位置和时间，并联系当班经理。\n\n遇到触电、冒烟、受伤或门锁异常，请先停机并立即电话联系当班经理，不要等待表单。");
+    }
     function openCard(card, pushHistory) {
       if (pushHistory) {
         state.listScrollY = window.scrollY;
@@ -231,9 +260,10 @@
       $("grid").style.display = "none";
       const pdf = safePdf(card.pdf_url);
       const link = pdf ? `<a class="pdf" href="${pdf}" target="_blank" rel="noopener">打开完整图文 PDF</a>` : "";
-      $("detail").innerHTML = `<button class="back" type="button">← 返回列表</button><span class="badge">${esc(card.status)}</span><h2>${esc(card.title)}</h2><p>${esc(card.venue)} · ${esc(card.category)}</p><div class="detail-body"></div><p class="tags">${esc(card.tags)}</p>${link}`;
+      $("detail").innerHTML = `<div class="detail-heading"><button class="back" type="button">← 返回列表</button><div class="detail-meta"><span class="badge">${esc(card.status)}</span><span>${esc(card.venue)} · ${esc(card.category)}</span></div><h2>${esc(card.title)}</h2></div><div class="detail-body"></div><p class="tags">${esc(card.tags)}</p>${link}<div class="detail-safety"><span>如发现设备故障、运行异常或任何安全问题，须立即停止使用，并及时向当班经理报备。</span><button class="detail-report" type="button">快捷报修</button></div>`;
       $("detail").querySelector(".detail-body").innerHTML = renderBlocks(card.blocks);
       $("detail").querySelectorAll(".step-image").forEach(image => image.addEventListener("click", () => openLightbox(image.dataset.src, image.dataset.alt)));
+      $("detail").querySelector(".detail-report").addEventListener("click", triggerReport);
       $("detail").classList.add("show");
       $("detail").querySelector(".back").addEventListener("click", () => {
         if (state.openedViaApp && history.length > 1) {
@@ -275,11 +305,7 @@
     $("search").addEventListener("input", event => { leaveDetailForList(); state.query = event.target.value; render(); });
     const reportConfig = PORTAL_DATA.config || {};
     $("report").textContent = reportConfig.report_button_label || "30 秒拍照报修";
-    $("report").addEventListener("click", () => {
-      const url = safeReportUrl(reportConfig.report_url);
-      if (url) window.open(url, "_blank", "noopener,noreferrer");
-      else alert("报修页面尚未配置。请先拍照记录现象、位置和时间，并联系当班经理。\n\n遇到触电、冒烟、受伤或门锁异常，请先停机并立即电话联系当班经理，不要等待表单。");
-    });
+    $("report").addEventListener("click", triggerReport);
     $("lightbox-close").addEventListener("click", requestCloseLightbox);
     $("lightbox").addEventListener("click", event => { if (event.target.id === "lightbox") requestCloseLightbox(); });
     document.addEventListener("keydown", event => { if (event.key === "Escape") requestCloseLightbox(); });
